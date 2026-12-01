@@ -1,0 +1,46 @@
+name: CI
+
+# Continuous Integration: test the code, then prove the container works end to end.
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]   # pushes to main run this workflow via publish-image.yml
+    tags-ignore: ["**"]
+  workflow_call:              # lets publish-image.yml reuse these jobs
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Unit and API tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run pytest
+        run: pytest -q
+
+  docker:
+    name: Build image and smoke test
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build, train, serve, monitor (docker compose)
+        run: bash scripts/smoke_test.sh
