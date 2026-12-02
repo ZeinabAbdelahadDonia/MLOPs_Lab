@@ -151,8 +151,8 @@ docker compose exec api python scripts/simulate_drift.py --mode data
 ```
 
 The simulator creates a batch whose feature distributions are deliberately shifted (three features) while keeping the original label rule, and posts it to the API's `/monitor/batch` endpoint. The API compares it with the training reference using:
-- Population Stability Index (PSI)
-- Kolmogorov-Smirnov (KS) test
+- Population Stability Index (PSI): PSI measures whether a population's distribution has shifted over time
+- Kolmogorov-Smirnov (KS) test: KS test measures how well a model separates two groups
 
 A feature counts as drifted only when PSI ≥ 0.2 **and** the KS p-value is < 0.01. The report is printed in the terminal and the API updates its Prometheus gauges.
 
