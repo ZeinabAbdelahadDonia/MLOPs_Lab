@@ -24,7 +24,7 @@ You do not need a cloud account to run the local lab.
 
 ## 2. Open the project
 
-Extract the ZIP, open the `mlops-end-to-end-lab` folder in VS Code, and open a terminal in that folder. On Windows, use PowerShell and make sure Docker Desktop is running.
+Extract the ZIP, open the folder in VS Code, and open a terminal in that folder. On Windows, use PowerShell and make sure Docker Desktop is running.
 
 ## 3. Build and start the services
 
